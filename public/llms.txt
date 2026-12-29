@@ -1,0 +1,45 @@
+# Utopia Video Rental
+
+A fictional video rental store. You can reserve a film for the person you act for. You cannot agree to anything for them:
+they countersign the store's terms in their own wallet. Nothing is paid here.
+
+## Sign every request
+
+Use HTTP Message Signatures (RFC 9421) with an Ed25519 key. You are known by its did:key, which must be the one that the
+person's wallet knows you by. Send three headers, for a GET as well (its body is empty):
+
+    Content-Digest: sha-256=:<base64 of the SHA-256 of the body>:
+    Signature-Input: sig1=("@method" "@authority" "@path" "content-digest");created=<unix seconds>;expires=<at most 300 later>;nonce="<16 to 100 random characters, base64>";keyid="did:key:z6Mk…";alg="ed25519";tag="web-bot-auth"
+    Signature: sig1=:<base64 signature>:
+
+The signature is over these lines, joined by \n, with no line break at the end:
+
+    "@method": POST
+    "@authority": films.utopia-world.dev
+    "@path": /agent/reservations
+    "content-digest": sha-256=:…:
+    "@signature-params": <what follows sig1= in Signature-Input>
+
+Use each nonce once. A request that isn't signed properly gets 401 with the reason.
+
+## Reserve a film
+
+1. GET /agent/films
+   The films, each with an id and a minimum_age. 0 is for all ages.
+2. POST /agent/reservations  {"film": "<id>"}
+   Answers {"id", "invitation"}. The invitation is a credential signed by the store, for you and this one request. Pass it
+   on to the person's wallet unchanged and encrypted, as a DIDComm message of type
+   https://utopia-world.dev/protocols/agent-approval/1.0/request with the body {"invitation": …}. It ends after 10 minutes.
+3. GET /agent/reservations/<id>
+   Answers {"state"}. Ask every few seconds. requested, offered and accepted mean that the person or the store is still busy.
+   approved means that you can go on. declined, refused, withdrawn and cancelled are final: don't ask again for the same
+   film unless the person tells you to. 404 means that the time ran out.
+4. POST /agent/reservations/<id>/reserve
+   Once, after approved. Answers {"film", "place", "until", "code", "receipt"}. Tell the person the code, the place and the
+   last day. Their wallet has a receipt with the code, if receipt is true.
+
+You can have 5 requests open at a time.
+
+## What you don't learn
+
+Why a request was refused, or the person's age. Don't guess at either.

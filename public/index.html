@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utopia Video Rental</title>
+    <meta name="description" content="Reserve a film with your wallet and pick it up at the counter. For people and their agents." />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/icon.svg" alt="" width="40" height="28" />Utopia Video Rental</a>
+        <nav><a href="/agents">For agents</a></nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap intro">
+        <h1>Three films tonight</h1>
+        <p>Pick one, scan the code with your wallet, and collect it at 12 Main Street within three days.</p>
+      </section>
+
+      <section class="wrap held" id="held" aria-labelledby="held-title" hidden>
+        <h2 id="held-title">Held for you</h2>
+        <ul id="held-list"></ul>
+      </section>
+
+      <section class="wrap" aria-label="Films for all ages">
+        <ul class="shelf" id="shelf"></ul>
+        <noscript><p>This page needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="back" aria-labelledby="back-title">
+        <div class="wrap" id="curtain">
+          <div class="sign">
+            <p class="eighteen" aria-hidden="true">18</p>
+            <h2 id="back-title">The back room</h2>
+            <p>Films with adult themes. Show your Utopia driving licence to come in. We ask it one thing: are you 18 or over? Not your name, address or date of birth.</p>
+            <button class="button" id="enter" type="button">Prove I’m 18 or over</button>
+          </div>
+        </div>
+        <div class="wrap" id="room" hidden>
+          <div class="room-head">
+            <div>
+              <h2>The back room</h2>
+              <p>Open to you until <time id="until"></time>.</p>
+            </div>
+            <button class="button quiet" id="leave" type="button">Leave</button>
+          </div>
+          <ul class="shelf" id="adult-shelf"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Utopia is a fictional country for testing credential services. There are no real films here, and nothing to pay.</p>
+    </footer>
+
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div id="scan" hidden>
+        <img id="qr" alt="QR code to scan with your wallet" width="280" height="280" />
+        <label for="link">Or copy the link into your wallet</label>
+        <div class="copy">
+          <input id="link" readonly />
+          <button class="button" id="copy" type="button">Copy link</button>
+        </div>
+      </div>
+      <dl id="result" hidden>
+        <div><dt>Pickup code</dt><dd class="code" id="code"></dd></div>
+        <div><dt>Where</dt><dd id="where"></dd></div>
+        <div><dt>Until the end of</dt><dd id="when"></dd></div>
+      </dl>
+      <p class="status" id="status" role="status"></p>
+      <div class="actions">
+        <button class="button" id="again" type="button" hidden>Try again</button>
+        <button class="button quiet" id="close" type="button">Cancel</button>
+      </div>
+    </dialog>
+  </body>
+</html>

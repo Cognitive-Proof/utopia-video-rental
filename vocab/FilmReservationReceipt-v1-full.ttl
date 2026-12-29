@@ -1,0 +1,30 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cred: <https://www.w3.org/2018/credentials#> .
+@prefix film: <https://films.utopia-world.dev/vocab/> .
+
+# Film reservation receipt, v1. The store issues it to the subject of the terms once the agent has made the reservation.
+# MEANING: the store found the subject old enough, and reserved the film under those terms. It doesn't say that the film was
+# collected, nor give the date of birth. Whoever shows the pickup code at the counter gets the film.
+film:FilmReservationReceiptShape
+    a sh:NodeShape ;
+    sh:targetClass film:FilmReservationReceiptCredential ;
+    sh:property [ sh:path cred:issuer ; sh:name "issuer" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path cred:validFrom ; sh:name "validFrom" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path cred:validUntil ; sh:name "validUntil" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path cred:credentialStatus ; sh:name "credentialStatus" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cred:credentialSubject ; sh:name "credentialSubject" ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node film:FilmReservationReceiptSubjectShape ] .
+
+film:FilmReservationReceiptSubjectShape
+    a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^did:key:z6Mk" ;
+    sh:property [ sh:path film:agent ; sh:name "agent" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^did:key:z6Mk" ] ;
+    sh:property [ sh:path film:film ; sh:name "film" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxLength 300 ] ;
+    sh:property [ sh:path film:minimum_age ; sh:name "minimum_age" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path film:pickup_place ; sh:name "pickup_place" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path film:pickup_until ; sh:name "pickup_until" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path film:terms ; sh:name "terms" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^urn:uuid:" ] ;
+    sh:property [ sh:path film:pickup_code ; sh:name "pickup_code" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 8 ] ;
+    sh:property [ sh:path film:reserved_at ; sh:name "reserved_at" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .

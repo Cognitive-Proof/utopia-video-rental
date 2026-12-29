@@ -1,0 +1,12 @@
+{
+  "@context": {
+    "@protected": true,
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "FilmReservationCredential": "https://films.utopia-world.dev/vocab/FilmReservationCredential",
+    "film": "https://films.utopia-world.dev/vocab/film",
+    "minimum_age": { "@id": "https://films.utopia-world.dev/vocab/minimum_age", "@type": "xsd:integer" },
+    "pickup_place": "https://films.utopia-world.dev/vocab/pickup_place",
+    "pickup_until": { "@id": "https://films.utopia-world.dev/vocab/pickup_until", "@type": "xsd:date" },
+    "pickup_code": "https://films.utopia-world.dev/vocab/pickup_code"
+  }
+}

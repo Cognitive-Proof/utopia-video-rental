@@ -1,0 +1,42 @@
+{
+  "name": "utopia-video-rental",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Utopia Video Rental: people and their agents reserve films. Asks a driving licence only whether you are 18 or over.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db": "docker compose up -d mongo",
+    "dev": "tsx watch --clear-screen=false server.ts",
+    "start": "NODE_ENV=production tsx server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-force-exit --test-timeout=60000 tests/*.test.ts"
+  },
+  "dependencies": {
+    "@cognitive-proof/didcomm-kit": "0.3.0",
+    "@credo-ts/askar": "0.8.0-alpha-20261203095846",
+    "@credo-ts/core": "0.8.0-alpha-20261203095846",
+    "@credo-ts/didcomm": "0.8.0-alpha-20261203095846",
+    "@credo-ts/node": "0.8.0-alpha-20261203095846",
+    "@credo-ts/openid4vc": "0.8.0-alpha-20261203095846",
+    "@openwallet-foundation/askar-nodejs": "0.6.1",
+    "express": "5.3.0",
+    "mongodb": "7.10.1",
+    "qrcode": "1.5.4",
+    "reflect-metadata": "0.2.2",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@cognitive-proof/didcomm-test-wallet": "0.3.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.19.0",
+    "@types/qrcode": "^1.5.5",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "@credo-ts/core": "$@credo-ts/core",
+    "@openwallet-foundation/askar-shared": "0.6.1"
+  }
+}

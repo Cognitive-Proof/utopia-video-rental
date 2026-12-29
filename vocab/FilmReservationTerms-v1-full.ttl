@@ -1,0 +1,33 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cred: <https://www.w3.org/2018/credentials#> .
+@prefix film: <https://films.utopia-world.dev/vocab/> .
+
+# Film reservation terms, v1. The store issues them to whoever an agent acts for.
+# MEANING: the store offers these terms. The subject accepts them with an AcceptancePresentation of this credential, whole, and
+# takes that back with a WithdrawalPresentation, sent to withdraw_at. Holding or showing the credential accepts nothing. A
+# wallet must show every term and ask before it accepts, and must not accept a type of terms that it doesn't know.
+film:FilmReservationTermsShape
+    a sh:NodeShape ;
+    sh:targetClass film:FilmReservationTermsCredential ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^urn:uuid:" ;
+    sh:property [ sh:path cred:issuer ; sh:name "issuer" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path cred:validFrom ; sh:name "validFrom" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path cred:validUntil ; sh:name "validUntil" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path cred:credentialStatus ; sh:name "credentialStatus" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cred:credentialSubject ; sh:name "credentialSubject" ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node film:FilmReservationTermsSubjectShape ] .
+
+film:FilmReservationTermsSubjectShape
+    a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^did:key:z6Mk" ;
+    sh:property [ sh:path film:agent ; sh:name "agent" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^did:key:z6Mk" ] ;
+    sh:property [ sh:path film:action ; sh:name "action" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "reserve" ) ] ;
+    sh:property [ sh:path film:film ; sh:name "film" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxLength 300 ] ;
+    sh:property [ sh:path film:minimum_age ; sh:name "minimum_age" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path film:pickup_place ; sh:name "pickup_place" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path film:pickup_until ; sh:name "pickup_until" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path film:approve_by ; sh:name "approve_by" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path film:withdraw_at ; sh:name "withdraw_at" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https://" ] .
