@@ -1,10 +1,8 @@
 # syntax=docker/dockerfile:1
-# The DIDComm kit is a private package on GitHub Packages: NODE_AUTH_TOKEN is a GitHub token with read:packages.
-#   docker build --secret id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN -t utopia-video-rental .
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
-COPY package.json package-lock.json .npmrc ./
-RUN --mount=type=secret,id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN npm ci --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 FROM node:22-bookworm-slim
 WORKDIR /app

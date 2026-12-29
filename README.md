@@ -30,7 +30,6 @@ but only the person can agree:
 ## Run it
 
 ```bash
-export NODE_AUTH_TOKEN=…        # a GitHub token (classic) with read:packages, for the DIDComm kit
 npm install
 npm run db                      # MongoDB on 27113
 npm run dev                     # http://localhost:4113

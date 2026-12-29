@@ -4,7 +4,7 @@
 //   waiting → connected → reserved → cancelled        or, instead of reserved: declined, failed, expired, cancelled
 import { randomUUID } from 'node:crypto'
 
-import type { KitAgent, StateEvent, StatusList } from '@cognitive-proof/didcomm-kit'
+import type { KitAgent, StateEvent, StatusList } from '@cognitiveproof/didcomm-kit'
 import type { Db } from 'mongodb'
 
 import { HOST, PLACE } from './config.ts'

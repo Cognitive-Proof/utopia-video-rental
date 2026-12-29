@@ -2,8 +2,8 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { createAgent, createStatusList, credentialsOf, type PresentationResult, type StateEvent, verifyPresentation } from '@cognitive-proof/didcomm-kit'
-import { createShapeCheck } from '@cognitive-proof/didcomm-kit/shacl'
+import { createAgent, createStatusList, credentialsOf, type PresentationResult, type StateEvent, verifyPresentation } from '@cognitiveproof/didcomm-kit'
+import { createShapeCheck } from '@cognitiveproof/didcomm-kit/shacl'
 import express, { type Express, type Request, type Response } from 'express'
 import type { Db } from 'mongodb'
 import QRCode from 'qrcode'

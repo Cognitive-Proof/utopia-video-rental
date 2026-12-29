@@ -15,7 +15,7 @@
     "test": "tsx --test --test-force-exit --test-timeout=60000 tests/*.test.ts"
   },
   "dependencies": {
-    "@cognitive-proof/didcomm-kit": "0.3.0",
+    "@cognitiveproof/didcomm-kit": "0.3.1",
     "@credo-ts/askar": "0.8.0-alpha-20261203095846",
     "@credo-ts/core": "0.8.0-alpha-20261203095846",
     "@credo-ts/didcomm": "0.8.0-alpha-20261203095846",
@@ -29,7 +29,7 @@
     "tsx": "^4.20.0"
   },
   "devDependencies": {
-    "@cognitive-proof/didcomm-test-wallet": "0.3.0",
+    "@cognitiveproof/didcomm-test-wallet": "0.3.1",
     "@types/express": "^5.0.0",
     "@types/node": "^22.19.0",
     "@types/qrcode": "^1.5.5",

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 
-import { verifyCredential } from '@cognitive-proof/didcomm-kit'
+import { verifyCredential } from '@cognitiveproof/didcomm-kit'
 
 import { createDemoAgent } from '../demo/agent.ts'
 import { newPeer } from '../demo/didcomm.mjs'

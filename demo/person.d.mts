@@ -1,4 +1,4 @@
-import type { AcceptView, OfferView, RequestView } from '@cognitive-proof/didcomm-test-wallet'
+import type { AcceptView, OfferView, RequestView } from '@cognitiveproof/didcomm-test-wallet'
 
 import type { Peer } from './didcomm.mjs'
 

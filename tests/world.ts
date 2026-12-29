@@ -12,9 +12,9 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { createAgent, createDocumentLoader, createStatusList, readStatus, VC_V2, verifyCredential } from '@cognitive-proof/didcomm-kit'
-import { createShapeCheck } from '@cognitive-proof/didcomm-kit/shacl'
-import { createWallet, type WalletOptions } from '@cognitive-proof/didcomm-test-wallet'
+import { createAgent, createDocumentLoader, createStatusList, readStatus, VC_V2, verifyCredential } from '@cognitiveproof/didcomm-kit'
+import { createShapeCheck } from '@cognitiveproof/didcomm-kit/shacl'
+import { createWallet, type WalletOptions } from '@cognitiveproof/didcomm-test-wallet'
 import express, { type Express } from 'express'
 import { MongoClient } from 'mongodb'
 

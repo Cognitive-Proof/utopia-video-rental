@@ -1,4 +1,4 @@
-import type { KitAgent, PresentationResult, StateEvent } from '@cognitive-proof/didcomm-kit'
+import type { KitAgent, PresentationResult, StateEvent } from '@cognitiveproof/didcomm-kit'
 
 export class TooManyError extends Error {}
 type Statement = { presentation: Record<string, unknown>; challenge: string; domain: string }
