@@ -88,14 +88,17 @@ export async function createWorld() {
     // A card dated before its issuer's grant is not authorized, and dates are in whole seconds
     await new Promise((resolve) => setTimeout(resolve, 1100))
 
-    // The published configuration, with this run's root and the registry's address, and nothing else changed
+    // The published configuration, with this run's root and registry, and only the card, and nothing else changed
     const base = path.join(VERIFIER, 'config')
     const config = YAML.parse(readFileSync(path.join(base, 'verifier.utopia.yaml'), 'utf8'))
     mkdirSync(path.join(dir, 'entries'))
     writeFileSync(path.join(dir, 'root.pem'), root.cert.toString('pem'))
     writeFileSync(path.join(dir, 'entries/root.yaml'), JSON.stringify({ name: 'Throwaway', services: [{ cert: 'root.pem', status_history: [{ status: 'trusted', since: '2025-01-01T00:00:00Z' }] }] }))
     config.trustList.mock = { entries: path.join(dir, 'entries'), baseDir: dir }
-    for (const r of config.trqp.registries) if (r.authority.includes('citizenship-registry')) r.endpoint = `http://127.0.0.1:${port}`
+    // The published one reads the registries from Utopia's signed list. This run's registry isn't in that
+    const authority = 'did:web:citizenship-registry.utopia-world.dev'
+    config.trqp = { registries: [{ authority, endpoint: `http://127.0.0.1:${port}` }] }
+    config.credentialTypes = config.credentialTypes.filter((t: { id: string }) => t.id.startsWith(`https://${OFFICE}/`)).map((t: object) => ({ ...t, authority }))
     for (const c of config.contexts) c.file = path.join(base, c.file)
     for (const t of config.credentialTypes) for (const part of [t.context, t.shape]) part.file = path.join(base, part.file)
     writeFileSync(path.join(dir, 'verifier.yaml'), YAML.stringify(config))
@@ -114,13 +117,14 @@ export async function createWorld() {
     hosts[OFFICE] = await listen(app)
     const db = mongo.db(run + '_office')
     const agent = await createAgent({
-      app, publicUrl: hosts[OFFICE], db, walletKey: randomBytes(16).toString('hex'), label: 'Utopia Citizenship Office', contexts, onState: { default: () => {} },
+      app, publicUrl: hosts[OFFICE], db, walletKey: randomBytes(16).toString('hex'), label: 'Utopia Citizenship Office', contexts, formatNames: 'utopia', onState: { default: () => {} },
       checkCredential: createShapeCheck({ shape: vocab('CitizenCard-v1-full.ttl'), contexts }),
       issuer: { did: `did:web:${OFFICE}`, certificatesPem: `${leaf.cert.toString('pem')}\n${root.cert.toString('pem')}\n`, privateKeyPem: `-----BEGIN PRIVATE KEY-----\n${der}\n-----END PRIVATE KEY-----\n` },
     })
     closing.push(() => agent.shutdown())
     const list = createStatusList({ db, issuer: agent.did, url: `https://${OFFICE}/status/1`, sign: agent.sign })
     app.get('/status/1', async (_req, res) => res.json(await list.credential()))
+    app.get('/contexts/CitizenCard/v1.jsonld', (_req, res) => void res.type('application/ld+json').send(vocab('CitizenCard-v1.jsonld')))
     const portrait = `data:image/jpeg;base64,${readFileSync(beside('utopia-citizenship/public/portraits/female.jpg')).toString('base64')}`
     return {
       verifierUrl,
